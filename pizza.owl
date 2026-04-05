@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.uco.es/ontologias/pizza_tutorial#"
+     xml:base="http://www.uco.es/ontologias/pizza_tutorial"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+     
+    <owl:Ontology rdf:about="http://www.uco.es/ontologias/pizza_tutorial"/>
+
+    <owl:ObjectProperty rdf:about="#has_part"/>
+    
+    <owl:ObjectProperty rdf:about="#has_topping">
+        <rdfs:subPropertyOf rdf:resource="#has_part"/>
+        <rdfs:domain rdf:resource="#Pizza"/>
+        <rdfs:range rdf:resource="#Pizza_topping"/>
+    </owl:ObjectProperty>
+    
+    <owl:ObjectProperty rdf:about="#has_base">
+        <rdfs:subPropertyOf rdf:resource="#has_part"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="#Pizza"/>
+        <rdfs:range rdf:resource="#Pizza_base"/>
+    </owl:ObjectProperty>
+
+    <owl:Class rdf:about="#Domain_Entity"/>
+    
+    <owl:Class rdf:about="#Self_Standing_Entity">
+        <rdfs:subClassOf rdf:resource="#Domain_Entity"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Pizza">
+        <rdfs:subClassOf rdf:resource="#Self_Standing_Entity"/>
+        <owl:disjointWith rdf:resource="#Pizza_base"/>
+        <owl:disjointWith rdf:resource="#Pizza_topping"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="#has_base"/>
+                <owl:someValuesFrom rdf:resource="#Pizza_base"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Pizza_base">
+        <rdfs:subClassOf rdf:resource="#Self_Standing_Entity"/>
+        <owl:disjointWith rdf:resource="#Pizza_topping"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Pizza_topping">
+        <rdfs:subClassOf rdf:resource="#Self_Standing_Entity"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Cheese_topping">
+        <rdfs:subClassOf rdf:resource="#Pizza_topping"/>
+        <owl:disjointWith rdf:resource="#Meat_topping"/>
+        <owl:disjointWith rdf:resource="#Vegetable_topping"/>
+    </owl:Class>
+    
+    <owl:Class rdf:about="#Meat_topping">
+        <rdfs:subClassOf rdf:resource="#Pizza_topping"/>
+        <owl:disjointWith rdf:resource="#Vegetable_topping"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Vegetable_topping">
+        <rdfs:subClassOf rdf:resource="#Pizza_topping"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Mozzarella_topping">
+        <rdfs:subClassOf rdf:resource="#Cheese_topping"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Tomato_topping">
+        <rdfs:subClassOf rdf:resource="#Vegetable_topping"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Margherita_pizza">
+        <rdfs:subClassOf rdf:resource="#Pizza"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="#has_topping"/>
+                <owl:someValuesFrom rdf:resource="#Mozzarella_topping"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="#has_topping"/>
+                <owl:someValuesFrom rdf:resource="#Tomato_topping"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="#has_topping"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="#Mozzarella_topping"/>
+                            <rdf:Description rdf:about="#Tomato_topping"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Cheesey_pizza">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="#Pizza"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="#has_topping"/>
+                        <owl:someValuesFrom rdf:resource="#Cheese_topping"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+</rdf:RDF>

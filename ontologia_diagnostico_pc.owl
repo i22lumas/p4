@@ -1,0 +1,260 @@
+<?xml version="1.0"?>
+
+
+<!DOCTYPE rdf:RDF [
+    <!ENTITY owl "http://www.w3.org/2002/07/owl#" >
+    <!ENTITY xsd "http://www.w3.org/2001/XMLSchema#" >
+    <!ENTITY rdfs "http://www.w3.org/2000/01/rdf-schema#" >
+    <!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+]>
+
+
+<rdf:RDF xmlns="http://www.uco.es/ontologias/diagnostico_pc#"
+     xml:base="http://www.uco.es/ontologias/diagnostico_pc"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <owl:Ontology rdf:about="http://www.uco.es/ontologias/diagnostico_pc"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#contiene_componente -->
+
+    <owl:ObjectProperty rdf:about="http://www.uco.es/ontologias/diagnostico_pc#contiene_componente">
+        <rdfs:range rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Componente_Hardware"/>
+        <rdfs:domain rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Ordenador"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#presenta_estado -->
+
+    <owl:ObjectProperty rdf:about="http://www.uco.es/ontologias/diagnostico_pc#presenta_estado">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Componente_Hardware"/>
+        <rdfs:range rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Estado_Componente"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#tiene_instalado_SO -->
+
+    <owl:ObjectProperty rdf:about="http://www.uco.es/ontologias/diagnostico_pc#tiene_instalado_SO">
+        <rdfs:domain rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Ordenador"/>
+        <rdfs:range rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Sistema_Operativo"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#Advertencia -->
+
+    <owl:Class rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Advertencia">
+        <rdfs:subClassOf rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Estado_Componente"/>
+        <owl:disjointWith rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Fallo_Critico"/>
+        <owl:disjointWith rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Optimo"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#Componente_Hardware -->
+
+    <owl:Class rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Componente_Hardware">
+        <owl:disjointWith rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Ordenador"/>
+        <owl:disjointWith rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Sistema_Operativo"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#Disco_Duro -->
+
+    <owl:Class rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Disco_Duro">
+        <rdfs:subClassOf rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Componente_Hardware"/>
+        <owl:disjointWith rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Memoria_RAM"/>
+        <owl:disjointWith rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Placa_Base"/>
+        <owl:disjointWith rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Procesador"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#Estado_Componente -->
+
+    <owl:Class rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Estado_Componente">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Advertencia"/>
+                    <rdf:Description rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Fallo_Critico"/>
+                    <rdf:Description rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Optimo"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#Fallo_Critico -->
+
+    <owl:Class rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Fallo_Critico">
+        <rdfs:subClassOf rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Estado_Componente"/>
+        <owl:disjointWith rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Optimo"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#Memoria_RAM -->
+
+    <owl:Class rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Memoria_RAM">
+        <rdfs:subClassOf rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Componente_Hardware"/>
+        <owl:disjointWith rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Placa_Base"/>
+        <owl:disjointWith rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Procesador"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#Optimo -->
+
+    <owl:Class rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Optimo">
+        <rdfs:subClassOf rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Estado_Componente"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#Ordenador -->
+
+    <owl:Class rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Ordenador"/>
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#Ordenador_Averiado -->
+
+    <owl:Class rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Ordenador_Averiado">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Ordenador"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#contiene_componente"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Componente_Hardware"/>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#presenta_estado"/>
+                                        <owl:someValuesFrom rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Fallo_Critico"/>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#Placa_Base -->
+
+    <owl:Class rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Placa_Base">
+        <rdfs:subClassOf rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Componente_Hardware"/>
+        <owl:disjointWith rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Procesador"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#Procesador -->
+
+    <owl:Class rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Procesador">
+        <rdfs:subClassOf rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Componente_Hardware"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#Sistema_Operativo -->
+
+    <owl:Class rdf:about="http://www.uco.es/ontologias/diagnostico_pc#Sistema_Operativo"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.uco.es/ontologias/diagnostico_pc#PC_Oficina_Prueba -->
+
+    <owl:NamedIndividual rdf:about="http://www.uco.es/ontologias/diagnostico_pc#PC_Oficina_Prueba">
+        <rdf:type rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Ordenador"/>
+        <rdf:type>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="&owl;topObjectProperty"/>
+                <owl:someValuesFrom rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Memoria_RAM"/>
+            </owl:Restriction>
+        </rdf:type>
+        <rdf:type>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#presenta_estado"/>
+                <owl:someValuesFrom rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#Fallo_Critico"/>
+            </owl:Restriction>
+        </rdf:type>
+        <contiene_componente rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#PC_Oficina_Prueba"/>
+        <presenta_estado rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#PC_Oficina_Prueba"/>
+    </owl:NamedIndividual>
+    <rdf:Description>
+        <rdf:type rdf:resource="&owl;NegativePropertyAssertion"/>
+        <owl:sourceIndividual rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#PC_Oficina_Prueba"/>
+        <owl:targetIndividual rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#PC_Oficina_Prueba"/>
+        <owl:assertionProperty rdf:resource="http://www.uco.es/ontologias/diagnostico_pc#presenta_estado"/>
+    </rdf:Description>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="&owl;AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.uco.es/ontologias/diagnostico_pc#PC_Oficina_Prueba"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 3.4.2) http://owlapi.sourceforge.net -->
+
